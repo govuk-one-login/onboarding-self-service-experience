@@ -1,3 +1,5 @@
+"use strict";
+
 const publicKeyContainer = document.getElementById("publicKeyContainer");
 const togglePublicKey = document.getElementById("togglePublicKey");
 const buttonText = document.getElementById("buttonText");
