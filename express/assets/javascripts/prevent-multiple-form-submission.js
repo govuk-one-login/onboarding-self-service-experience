@@ -1,3 +1,5 @@
+"use strict";
+
 const submitButton = document.getElementById("submit");
 
 document.querySelectorAll("form").forEach(form => {
