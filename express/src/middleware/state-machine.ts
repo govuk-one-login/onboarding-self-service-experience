@@ -29,7 +29,6 @@ export enum RegisterRoutes {
     enterPhoneNumber = "/register/enter-phone-number",
     enterTextCode = "/register/enter-text-code",
     resendTextCode = "/register/resend-text-code",
-    createService = "/register/create-service",
     resumeBeforePassword = "/register/resume-before-password",
     resumeAfterPassword = "/register/resume-after-password",
     tooManyCodes = "/register/too-many-codes"
@@ -100,7 +99,7 @@ const stateMachine: {[route: string]: UserJourneys} = {
         optionalUserJourney: [RegisterRoutes.resendTextCode, RegisterRoutes.enterPhoneNumber]
     },
     [RegisterRoutes.enterTextCode]: {
-        expectedUserJourney: [RegisterRoutes.createService]
+        expectedUserJourney: [ServicesRoutes.listServices]
     },
     [RegisterRoutes.resendTextCode]: {
         expectedUserJourney: [RegisterRoutes.enterTextCode],
@@ -119,10 +118,10 @@ const stateMachine: {[route: string]: UserJourneys} = {
     },
     [SignInRoutes.enterTextCode]: {
         expectedUserJourney: [],
-        optionalUserJourney: [RegisterRoutes.createService]
+        optionalUserJourney: [ServicesRoutes.listServices]
     },
     [ServicesRoutes.listServices]: {
         expectedUserJourney: [],
-        optionalUserJourney: [RegisterRoutes.createService]
+        optionalUserJourney: [ServicesRoutes.addNewService]
     }
 };

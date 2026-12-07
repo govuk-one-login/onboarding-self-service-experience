@@ -25,7 +25,7 @@ describe("listServices controller tests", () => {
         expect(mockRes.render).toHaveBeenCalledWith("there-is-a-problem.njk");
     });
 
-    it("calls s4 list services with the userId and redirects to `/register/create-service` when no services are returned", async () => {
+    it("calls s4 list services with the userId and does not redirect to `/register/create-service` when no services are returned", async () => {
         getCognitoIdSpy.mockReturnValue(TEST_COGNITO_ID);
         listServicesSpy.mockResolvedValue([]);
 
@@ -38,8 +38,9 @@ describe("listServices controller tests", () => {
         await listServices(mockReq, mockRes, vi.fn());
         expect(getCognitoIdSpy).toHaveBeenCalledWith(TEST_AUTHENTICATION_RESULT);
         expect(listServicesSpy).toHaveBeenCalledWith(TEST_COGNITO_ID, TEST_AUTHENTICATION_RESULT.AccessToken);
-        expect(mockRes.redirect).toHaveBeenCalledWith("/register/create-service");
+        expect(mockRes.redirect).not.toHaveBeenCalledWith("/register/create-service");
     });
+
     it("calls s4 list services with the userId and renders the `services/services.njk` template with the services present", async () => {
         getCognitoIdSpy.mockReturnValue(TEST_COGNITO_ID);
         listServicesSpy.mockResolvedValue([TEST_SERVICE]);

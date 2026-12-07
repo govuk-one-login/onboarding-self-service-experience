@@ -752,7 +752,7 @@ describe("submitMobileVerificationCode controller tests", () => {
         await expect(submitMobileVerificationCode(mockReq, mockRes, mockNext)).rejects.toThrow();
     });
 
-    it("checks the security code and upon success sets the user's mfa preference, stores the user in dynamo, sends 2 txma logs and the redirects to /register/create-service", async () => {
+    it("checks the security code and upon success sets the user's mfa preference, stores the user in dynamo, sends 2 txma logs and the redirects to /services", async () => {
         getEmailSpy.mockReturnValue(TEST_EMAIL);
         s4VerifyMobileUsingSmsCodeSpy.mockResolvedValue();
         getCognitoIdSpy.mockReturnValue(TEST_COGNITO_ID);
@@ -812,7 +812,7 @@ describe("submitMobileVerificationCode controller tests", () => {
             user_id: TEST_COGNITO_ID,
             email: TEST_EMAIL
         });
-        expect(mockRes.redirect).toHaveBeenCalledWith("/register/create-service");
+        expect(mockRes.redirect).toHaveBeenCalledWith("/services/");
     });
 });
 
