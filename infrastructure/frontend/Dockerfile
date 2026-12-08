@@ -1,5 +1,5 @@
 # Use a slim lts-supported version.
-FROM node:24.22.1-alpine3.24@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 as production
+FROM node:24.23.0-alpine3.24@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c as production
 
 # Expose any necessary ports (if your application requires it)
 ARG PORT=3000
