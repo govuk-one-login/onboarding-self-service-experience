@@ -47,7 +47,7 @@ runs:
 
     - name: Deploy application
       id: deploy-application
-      uses: govuk-one-login/github-actions/secure-pipelines/deploy-fargate@c8eefadf581d2087ce2af48b7060c1329cfa5251 # 09/07/2025
+      uses: govuk-one-login/github-actions/secure-pipelines/deploy-fargate@b1cad8fcb7d59b20ad19a1aaea809032540017e0 # 08/11/2026
       with:
         aws-role-arn: ${{ inputs.deployment-role-arn }}
         artifact-bucket-name: ${{ inputs.artifact-bucket-name }}
