@@ -1,3 +1,5 @@
+"use strict";
+
 function ShowPassword($module) {
     this.$module = $module;
     this.input = this.$module.querySelector(".gem-c-input");
