@@ -69,36 +69,42 @@ Mappings:
       dynatraceLoggingEnabled: false # Local builds do not support dynatrace
       cslsLoggingEnabled: true
       clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
+      notifyApiKeyVersionId: ""
     dev:
       dynatraceLoggingEnabled: true
       cslsLoggingEnabled: true
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
       dynatraceLayerArn: arn:aws:lambda:eu-west-2:216552277552:layer:Dynatrace_OneAgent_1_329_73_20260123-140641_with_collector_nodejs_x86:1
       clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
+      notifyApiKeyVersionId: 644ec986-f14a-48a4-bfff-a9bd0e50de06
     build:
       dynatraceLoggingEnabled: true
       cslsLoggingEnabled: true
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
       dynatraceLayerArn: arn:aws:lambda:eu-west-2:216552277552:layer:Dynatrace_OneAgent_1_329_73_20260123-140641_with_collector_nodejs_x86:1
       clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
+      notifyApiKeyVersionId: c5ac3081-0b7e-4652-9dcf-606b2d060400
     staging:
       dynatraceLoggingEnabled: true
       cslsLoggingEnabled: true
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
       dynatraceLayerArn: arn:aws:lambda:eu-west-2:216552277552:layer:Dynatrace_OneAgent_1_329_73_20260123-140641_with_collector_nodejs_x86:1
       clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
+      notifyApiKeyVersionId: ad4ed636-d5d3-4317-83ef-e0af1e485045
     integration:
       dynatraceLoggingEnabled: true
       cslsLoggingEnabled: true
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
       dynatraceLayerArn: arn:aws:lambda:eu-west-2:216552277552:layer:Dynatrace_OneAgent_1_329_73_20260123-140641_with_collector_nodejs_x86:1
       clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
+      notifyApiKeyVersionId: 9d77f4d5-afe3-4d66-99bb-3d240f16a724
     production:
       dynatraceLoggingEnabled: true
       cslsLoggingEnabled: true
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceProductionVariables
       dynatraceLayerArn: arn:aws:lambda:eu-west-2:216552277552:layer:Dynatrace_OneAgent_1_329_73_20260123-140641_with_collector_nodejs_x86:1
       clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
+      notifyApiKeyVersionId: 2706cf7d-df73-4e16-ac36-c1184b96afd1
   WafArn:
     Environment:
       local: "/self-service/development/waf-web-acl"
@@ -391,7 +397,14 @@ Resources:
             Resource: !GetAtt SecurityCodeEncryptionKey.Arn
       Environment:
         Variables:
-          NOTIFY_API_KEY: "{{resolve:secretsmanager:/self-service/cognito/notify-api-key}}"
+          NOTIFY_API_KEY: !Sub 
+            - "{{resolve:secretsmanager:/self-service/cognito/notify-api-key:SecretString:::${SecretId}}}"
+            - SecretId:
+                !FindInMap [
+                  EnvironmentConfiguration,
+                  !Ref Environment,
+                  notifyApiKeyVersionId,
+                ]
           SECURITY_CODE_TEXT_MESSAGE_TEMPLATE: !Ref SecurityCodeTextMessageTemplate
           DECRYPTION_KEY_ARN: !GetAtt SecurityCodeEncryptionKey.Arn
       KmsKeyArn: !GetAtt EnvironmentVariablesEncryptionKey.Arn
