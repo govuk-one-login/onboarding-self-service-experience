@@ -391,7 +391,7 @@ Resources:
             Resource: !GetAtt SecurityCodeEncryptionKey.Arn
       Environment:
         Variables:
-          NOTIFY_API_KEY: "{{resolve:secretsmanager:/self-service/cognito/notify-api-key}}"
+          NOTIFY_API_KEY: "{{resolve:secretsmanager:/self-service/cognito/notify-api-key}}" ## test comment
           SECURITY_CODE_TEXT_MESSAGE_TEMPLATE: !Ref SecurityCodeTextMessageTemplate
           DECRYPTION_KEY_ARN: !GetAtt SecurityCodeEncryptionKey.Arn
       KmsKeyArn: !GetAtt EnvironmentVariablesEncryptionKey.Arn
