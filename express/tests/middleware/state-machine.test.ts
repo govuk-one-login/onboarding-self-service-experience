@@ -18,7 +18,7 @@ describe("state-machine", () => {
             }
         );
 
-        it("should move from enter text code to /register/create-service", () => {
+        it("should move from enter text code to /services", () => {
             const req = request({
                 path: "/enter-text-code",
                 baseUrl: "/sign-in"
@@ -27,7 +27,7 @@ describe("state-machine", () => {
 
             getNextPathsAndRedirect(req, mockRes, "/test-url");
 
-            expect(req.session.optionalPaths).toContain("/register/create-service");
+            expect(req.session.optionalPaths).toContain("/services/");
         });
     });
 
@@ -101,7 +101,7 @@ describe("state-machine", () => {
             expect(req.session.optionalPaths).toContain("/register/enter-phone-number");
         });
 
-        it("should move from enter text code to /register/create-service", () => {
+        it("should move from enter text code to /services", () => {
             const req = request({
                 path: "/enter-text-code",
                 baseUrl: "/register"
@@ -110,7 +110,7 @@ describe("state-machine", () => {
 
             getNextPathsAndRedirect(req, mockRes, "/test-url");
 
-            expect(req.session.nextPaths).toContain("/register/create-service");
+            expect(req.session.nextPaths).toContain("/services/");
         });
 
         it("should move from resend text code to /register/enter-text-code", () => {
@@ -154,7 +154,7 @@ describe("state-machine", () => {
     });
 
     describe("getNextPaths - services", () => {
-        it("should move from list services to /register/create-service", () => {
+        it("should move from list services to /services/add-new-service", () => {
             const req = request({
                 path: "",
                 baseUrl: "/services/"
@@ -163,7 +163,7 @@ describe("state-machine", () => {
 
             getNextPathsAndRedirect(req, mockRes, "/test-url");
 
-            expect(req.session.optionalPaths).toContain("/register/create-service");
+            expect(req.session.optionalPaths).toContain("/services/add-new-service");
         });
     });
 });

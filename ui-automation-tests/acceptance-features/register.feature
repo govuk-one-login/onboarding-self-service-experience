@@ -254,12 +254,12 @@ Feature: Users can sign up to the self-service experience
       And they submit a new valid password
       And they submit a valid mobile phone number "07700 900900"
       And they submit a correct security code
-      Then they should be redirected to the "/register/create-service" page
+      Then they should be redirected to the "/services/" page
 
     @ci
     Scenario: The user submits an empty service name
       When they submit the service name ""
-      Then they should be redirected to the "/register/create-service" page
+      Then they should be redirected to the "/services/" page
       And the error message "Enter your service name" must be displayed for the service name field
 
     @ci

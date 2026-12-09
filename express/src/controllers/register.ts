@@ -9,7 +9,7 @@ import {render} from "../middleware/request-handler.js";
 import SelfServiceServicesService from "../services/self-service-services-service.js";
 import {SignupStatus, SignupStatusStage} from "../lib/utils/signup-status.js";
 import {getFixedOTPCredentialMobileNumber, isPseudonymisedFixedOTPCredential} from "../lib/fixedOTP.js";
-import {getNextPathsAndRedirect, RegisterRoutes, SignInRoutes} from "../middleware/state-machine.js";
+import {getNextPathsAndRedirect, RegisterRoutes, ServicesRoutes, SignInRoutes} from "../middleware/state-machine.js";
 import logger from "../lib/logger.js";
 import {nonNull} from "../lib/utils/optional.js";
 
@@ -338,7 +338,7 @@ export const submitMobileVerificationCode: RequestHandler = async (req, res) => 
         email: AuthenticationResultParser.getEmail(authenticationResult)
     });
 
-    getNextPathsAndRedirect(req, res, RegisterRoutes.createService);
+    getNextPathsAndRedirect(req, res, ServicesRoutes.listServices);
 };
 
 export const showResendPhoneCodeForm = render("register/resend-text-code.njk");

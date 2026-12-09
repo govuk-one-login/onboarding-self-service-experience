@@ -19,7 +19,4 @@ Feature: Users can sign up to the self-service experience using real data.
       Then they should be redirected to the "/register/enter-text-code" page
       Then they submit the security code "~Registered"
       Then pause whilst waiting to complete
-      Then they should be redirected to the "/register/create-service" page
-      Then they submit the service name "Test Service 1"
-      Then pause whilst waiting to complete
-      Then they should be redirected to a page with the title "Client details - GOV.UK One Login"
+      Then they should be redirected to the "/services/" page
