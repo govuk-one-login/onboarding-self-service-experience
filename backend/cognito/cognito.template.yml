@@ -114,6 +114,11 @@ Conditions:
   DynatraceLoggingEnabled: !Equals [ !FindInMap [ EnvironmentConfiguration, !Ref Environment, dynatraceLoggingEnabled ], true ]
   CslsLoggingEnabled: !Equals [ !FindInMap [ EnvironmentConfiguration, !Ref Environment, cslsLoggingEnabled ], true ]
   IsLocal: !Equals [ !Ref Environment, "local" ]
+  UseVersion2NotifyApiKey:
+    !Or [
+      !Equals ["dev", !Ref Environment],
+      !Equals ["build", !Ref Environment]
+    ]
 
 Globals:
   Function:
@@ -391,7 +396,10 @@ Resources:
             Resource: !GetAtt SecurityCodeEncryptionKey.Arn
       Environment:
         Variables:
-          NOTIFY_API_KEY: "{{resolve:secretsmanager:/self-service/cognito/notify-api-key"
+          NOTIFY_API_KEY: !If
+            - UseVersion2NotifyApiKey
+            - "{{resolve:secretsmanager:/self-service/cognito/notify-api-key-v2}}"
+            - "{{resolve:secretsmanager:/self-service/cognito/notify-api-key}}"
           SECURITY_CODE_TEXT_MESSAGE_TEMPLATE: !Ref SecurityCodeTextMessageTemplate
           DECRYPTION_KEY_ARN: !GetAtt SecurityCodeEncryptionKey.Arn
       KmsKeyArn: !GetAtt EnvironmentVariablesEncryptionKey.Arn
