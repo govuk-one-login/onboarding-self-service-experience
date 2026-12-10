@@ -1,7 +1,7 @@
 import {After, AfterAll, Before, BeforeAll, setWorldConstructor, setDefaultTimeout, World} from "@cucumber/cucumber";
 import type {IWorldOptions} from "@cucumber/cucumber";
 import puppeteer, {Browser, Page} from "puppeteer";
-import {enterTextIntoTextInput, clickSubmitButton} from "./steps/shared-functions.js";
+import {enterTextIntoTextInput, clickSubmitButton, getLink, clickElement} from "./steps/shared-functions.js";
 import Chance from "chance";
 import fse from "fs-extra";
 
@@ -151,7 +151,10 @@ BeforeAll({timeout: 90 * 1000}, async function () {
 
     await enterTextIntoTextInput(page, sms_otp_code, "securityCode");
     await clickSubmitButton(page);
-    console.log(`Navigated to service name page. Elapsed time: ${Math.floor(Date.now() / 1000 - startTime)}s`);
+    console.log(`Navigated to view services page. Elapsed time: ${Math.floor(Date.now() / 1000 - startTime)}s`);
+
+    await clickElement(page, await getLink(page,"Add a new service"));
+    console.log(`Navigated to add service name page. Elapsed time: ${Math.floor(Date.now() / 1000 - startTime)}s`);
 
     await enterTextIntoTextInput(page, servicename, "serviceName");
     await clickSubmitButton(page, 60000);
