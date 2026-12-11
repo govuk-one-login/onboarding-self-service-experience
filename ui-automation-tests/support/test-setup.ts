@@ -153,7 +153,7 @@ BeforeAll({timeout: 90 * 1000}, async function () {
     await clickSubmitButton(page);
     console.log(`Navigated to view services page. Elapsed time: ${Math.floor(Date.now() / 1000 - startTime)}s`);
 
-    await clickElement(page, await getLink(page,"Add a new service"));
+    await clickElement(page, await getLink(page, "Add a new service"));
     console.log(`Navigated to add service name page. Elapsed time: ${Math.floor(Date.now() / 1000 - startTime)}s`);
 
     await enterTextIntoTextInput(page, servicename, "serviceName");
