@@ -97,43 +97,30 @@ Rules:
 Mappings:
   EnvironmentConfiguration:
     local:
-      cslsLoggingEnabled: false
-      clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
       # Local builds do not support dynatrace
       dynatraceLoggingEnabled: false
       prototypePasswordSecretArn: "unused"
     dev:
-      cslsLoggingEnabled: true
-      clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
       dynatraceLoggingEnabled: true
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
       prototypePasswordSecretArn: "arn:aws:secretsmanager:eu-west-2:494650018671:secret:/self-service/frontend/prototype-password-Hy4TIC"
     build:
-      cslsLoggingEnabled: true
-      clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
       dynatraceLoggingEnabled: true
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
       prototypePasswordSecretArn: "arn:aws:secretsmanager:eu-west-2:399055180839:secret:/self-service/frontend/prototype-password-1MNV3F"
     staging:
-      cslsLoggingEnabled: true
-      clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
       dynatraceLoggingEnabled: true
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
       prototypePasswordSecretArn: "arn:aws:secretsmanager:eu-west-2:325730373996:secret:/self-service/frontend/prototype-password-NMPWIZ"
     integration:
-      cslsLoggingEnabled: true
-      clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
       dynatraceLoggingEnabled: true
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
       prototypePasswordSecretArn: "arn:aws:secretsmanager:eu-west-2:663985455444:secret:/self-service/frontend/prototype-password-fjAAsi"
     production:
-      cslsLoggingEnabled: true
-      clslSubscriptionFilterArn: arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2
       dynatraceLoggingEnabled: true
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceProductionVariables
       prototypePasswordSecretArn: "arn:aws:secretsmanager:eu-west-2:389946456390:secret:/self-service/frontend/prototype-password-boX1lP"
     default:
-      cslsLoggingEnabled: false
       dynatraceLoggingEnabled: false
   WafArn:
     Environment:
@@ -160,7 +147,6 @@ Mappings:
 Conditions:
   Subdomain: !Not [ !Equals [ !Ref DeploymentName, self-service ] ]
   UsePermissionsBoundary: !Not [ !Equals [ !Ref PermissionsBoundary, "" ] ]
-  CslsLoggingEnabled: !Equals [ true, !FindInMap [ EnvironmentConfiguration, !Ref Environment, cslsLoggingEnabled ] ]
   DynatraceLoggingEnabled: !Equals [ true, !FindInMap [ EnvironmentConfiguration, !Ref Environment, dynatraceLoggingEnabled ] ]
   IsLocal: !Equals [ !Ref Environment, "local" ]
   IsNotLocal: !Not [ !Equals [ !Ref Environment, "local" ] ]
@@ -363,15 +349,6 @@ Resources:
             Operation:
               Deidentify:
                 MaskConfig: { }
-
-  FrontendLogCslsSubscriptionFilter:
-    Type: AWS::Logs::SubscriptionFilter
-    Condition: CslsLoggingEnabled
-    Properties:
-      LogGroupName: !Ref FrontendLogsGroup
-      FilterName: "ECS logs for Frontend Service"
-      FilterPattern: ""
-      DestinationArn: !FindInMap [ EnvironmentConfiguration, !Ref Environment, clslSubscriptionFilterArn ]
 
   ExecutionRole:
     Type: AWS::IAM::Role
