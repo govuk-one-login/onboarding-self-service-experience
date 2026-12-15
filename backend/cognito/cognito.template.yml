@@ -101,14 +101,6 @@ Conditions:
   UsePermissionsBoundary: !Not [ !Equals [ !Ref PermissionsBoundary, "" ] ]
   DynatraceLoggingEnabled: !Equals [ !FindInMap [ EnvironmentConfiguration, !Ref Environment, dynatraceLoggingEnabled ], true ]
   IsLocal: !Equals [ !Ref Environment, "local" ]
-  UseVersion2NotifyApiKey:
-    !Or [
-      !Equals ["dev", !Ref Environment],
-      !Equals ["build", !Ref Environment],
-      !Equals ["staging", !Ref Environment],
-      !Equals ["integration", !Ref Environment],
-      !Equals ["production", !Ref Environment]
-    ]
 
 Globals:
   Function:
@@ -378,10 +370,7 @@ Resources:
             Resource: !GetAtt SecurityCodeEncryptionKey.Arn
       Environment:
         Variables:
-          NOTIFY_API_KEY: !If
-            - UseVersion2NotifyApiKey
-            - "{{resolve:secretsmanager:/self-service/cognito/notify-api-key-v2}}"
-            - "{{resolve:secretsmanager:/self-service/cognito/notify-api-key}}"
+          NOTIFY_API_KEY: "{{resolve:secretsmanager:/self-service/cognito/notify-api-key-v2}}"
           SECURITY_CODE_TEXT_MESSAGE_TEMPLATE: !Ref SecurityCodeTextMessageTemplate
           DECRYPTION_KEY_ARN: !GetAtt SecurityCodeEncryptionKey.Arn
       KmsKeyArn: !GetAtt EnvironmentVariablesEncryptionKey.Arn
