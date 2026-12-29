@@ -16,7 +16,7 @@
   "license": "ISC",
   "devDependencies": {
     "@pact-foundation/pact": "^16.0.2",
-    "@pact-foundation/pact-cli": "^16.1.5",
+    "@pact-foundation/pact-cli": "^19.0.1",
     "@pact-foundation/pact-core": "^15.2.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
